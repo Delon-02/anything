@@ -1,0 +1,438 @@
+{
+  "source_size_px": [
+    1536,
+    1024
+  ],
+  "pixels_per_unit_recommended": 100,
+  "cutouts": [
+    {
+      "file": "Prop_01.png",
+      "bbox_px": [
+        1215,
+        11,
+        219,
+        160
+      ],
+      "area_px": 26738,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_02.png",
+      "bbox_px": [
+        723,
+        35,
+        417,
+        140
+      ],
+      "area_px": 53679,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_03.png",
+      "bbox_px": [
+        17,
+        39,
+        357,
+        120
+      ],
+      "area_px": 29901,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_04.png",
+      "bbox_px": [
+        418,
+        41,
+        268,
+        122
+      ],
+      "area_px": 19889,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_05.png",
+      "bbox_px": [
+        15,
+        191,
+        207,
+        418
+      ],
+      "area_px": 82017,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_06.png",
+      "bbox_px": [
+        1010,
+        211,
+        160,
+        282
+      ],
+      "area_px": 43420,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_07.png",
+      "bbox_px": [
+        1389,
+        211,
+        135,
+        443
+      ],
+      "area_px": 58244,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_08.png",
+      "bbox_px": [
+        1191,
+        220,
+        177,
+        260
+      ],
+      "area_px": 40290,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_09.png",
+      "bbox_px": [
+        503,
+        232,
+        180,
+        234
+      ],
+      "area_px": 41155,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_10.png",
+      "bbox_px": [
+        724,
+        236,
+        265,
+        226
+      ],
+      "area_px": 48202,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_11.png",
+      "bbox_px": [
+        258,
+        255,
+        202,
+        188
+      ],
+      "area_px": 36175,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_12.png",
+      "bbox_px": [
+        299,
+        513,
+        513,
+        231
+      ],
+      "area_px": 104359,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_13.png",
+      "bbox_px": [
+        853,
+        533,
+        195,
+        193
+      ],
+      "area_px": 34440,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_14.png",
+      "bbox_px": [
+        1183,
+        544,
+        200,
+        194
+      ],
+      "area_px": 30484,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_15.png",
+      "bbox_px": [
+        1071,
+        568,
+        94,
+        149
+      ],
+      "area_px": 11734,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_16.png",
+      "bbox_px": [
+        1421,
+        670,
+        97,
+        67
+      ],
+      "area_px": 6372,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_17.png",
+      "bbox_px": [
+        961,
+        766,
+        53,
+        97
+      ],
+      "area_px": 4456,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_18.png",
+      "bbox_px": [
+        39,
+        775,
+        100,
+        83
+      ],
+      "area_px": 6546,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_19.png",
+      "bbox_px": [
+        765,
+        775,
+        65,
+        88
+      ],
+      "area_px": 5061,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_20.png",
+      "bbox_px": [
+        1120,
+        775,
+        58,
+        82
+      ],
+      "area_px": 4149,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_21.png",
+      "bbox_px": [
+        199,
+        777,
+        139,
+        75
+      ],
+      "area_px": 10220,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_22.png",
+      "bbox_px": [
+        859,
+        776,
+        53,
+        75
+      ],
+      "area_px": 3466,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_23.png",
+      "bbox_px": [
+        1281,
+        777,
+        72,
+        85
+      ],
+      "area_px": 5413,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_24.png",
+      "bbox_px": [
+        1192,
+        780,
+        57,
+        77
+      ],
+      "area_px": 3854,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_25.png",
+      "bbox_px": [
+        600,
+        783,
+        119,
+        78
+      ],
+      "area_px": 8470,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_26.png",
+      "bbox_px": [
+        1054,
+        783,
+        39,
+        74
+      ],
+      "area_px": 2600,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_27.png",
+      "bbox_px": [
+        1409,
+        783,
+        78,
+        69
+      ],
+      "area_px": 4367,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_28.png",
+      "bbox_px": [
+        391,
+        784,
+        146,
+        71
+      ],
+      "area_px": 5352,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_29.png",
+      "bbox_px": [
+        1395,
+        870,
+        98,
+        117
+      ],
+      "area_px": 7140,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_30.png",
+      "bbox_px": [
+        202,
+        881,
+        78,
+        111
+      ],
+      "area_px": 5906,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_31.png",
+      "bbox_px": [
+        474,
+        889,
+        101,
+        104
+      ],
+      "area_px": 9967,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_32.png",
+      "bbox_px": [
+        1281,
+        892,
+        71,
+        96
+      ],
+      "area_px": 5244,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_33.png",
+      "bbox_px": [
+        42,
+        895,
+        100,
+        91
+      ],
+      "area_px": 8965,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_34.png",
+      "bbox_px": [
+        319,
+        903,
+        105,
+        82
+      ],
+      "area_px": 8085,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_35.png",
+      "bbox_px": [
+        1134,
+        903,
+        110,
+        81
+      ],
+      "area_px": 8444,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_36.png",
+      "bbox_px": [
+        741,
+        904,
+        97,
+        84
+      ],
+      "area_px": 7406,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_37.png",
+      "bbox_px": [
+        991,
+        904,
+        119,
+        82
+      ],
+      "area_px": 8444,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_38.png",
+      "bbox_px": [
+        616,
+        906,
+        100,
+        79
+      ],
+      "area_px": 7571,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    },
+    {
+      "file": "Prop_39.png",
+      "bbox_px": [
+        873,
+        906,
+        89,
+        80
+      ],
+      "area_px": 6582,
+      "note": "Isolated connected cutout; some larger cutouts are grouped furniture units with attached contents."
+    }
+  ]
+}

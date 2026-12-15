@@ -17,4 +17,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Outside.unity
     guid: 734b60c0898667740b9d042ea5f45c9a
+  - enabled: 1
+    path: Assets/Scenes/shop.unity
+    guid: c4f484602479e6a4fa9a33663dfea592
+  - enabled: 1
+    path: Assets/Scenes/SellingMinigame.unity
+    guid: f4a08ee60ea93ab42bb25535aa4af2d5
   m_configObjects: {}

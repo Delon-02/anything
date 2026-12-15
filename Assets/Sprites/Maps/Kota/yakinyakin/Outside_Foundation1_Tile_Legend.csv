@@ -1,0 +1,17 @@
+﻿Tile_ID,Jenis,Atlas_Row,Atlas_Column,X_px,Y_px,Width_px,Height_px
+01,Rumput dasar A,1,1,0,0,32,32
+02,Rumput dasar B,1,2,32,0,32,32
+03,Rumput detail,1,3,64,0,32,32
+04,Rumput bunga A,1,4,96,0,32,32
+05,Rumput bunga B,2,1,0,32,32,32
+06,Rumput detail B,2,2,32,32,32,32
+07,Tanah A,2,3,64,32,32,32
+08,Tanah B,2,4,96,32,32,32
+09,Air A,3,1,0,64,32,32
+10,Air B,3,2,32,64,32,32
+11,Tepi air Utara,3,3,64,64,32,32
+12,Tepi air Selatan,3,4,96,64,32,32
+13,Tepi air Barat,4,1,0,96,32,32
+14,Tepi air Timur,4,2,32,96,32,32
+15,Rumput bunga C,4,3,64,96,32,32
+16,Rumput detail C,4,4,96,96,32,32

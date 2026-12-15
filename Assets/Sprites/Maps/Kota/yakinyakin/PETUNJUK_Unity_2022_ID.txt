@@ -1,0 +1,37 @@
+OUTSIDE — FOUNDATION 1 (WATER & LAND)
+Unity 2022.3.62f3
+
+UKURAN
+- Blueprint: 20 kolom × 15 baris tile
+- Ukuran 1 tile: 32 × 32 px
+- Ukuran dunia blueprint: 640 × 480 px
+- Tileset atlas: 128 × 128 px (4 kolom × 4 baris = 16 tile)
+- PPU yang disarankan: 32
+- Ukuran area di Unity: 20 × 15 Unity units (jika PPU=32)
+
+ISI
+- Rumput dasar dan variasi rumput
+- Rumput detail/bunga
+- Tanah kosong
+- Air sungai
+- Tepi air berbatu
+Tidak termasuk jalan kota, trotoar, bangunan, pohon besar, atau dekorasi.
+
+IMPORT TILESET KE UNITY
+1. Salin PNG atlas ke Assets/Art/Environment/Tiles/.
+2. Inspector:
+   Texture Type = Sprite (2D and UI)
+   Sprite Mode = Multiple
+   Pixels Per Unit = 32
+   Filter Mode = Point (no filter)
+   Compression = None
+3. Sprite Editor > Slice > Grid By Cell Size > 32 x 32 > Slice > Apply.
+4. Buat Grid > Tilemap (Rectangular), lalu Tile Palette bernama Outside_Foundation1.
+5. Gunakan nomor pada blueprint dan Tile_Legend untuk mencocokkan sprite. Atlas dibaca kiri ke kanan, atas ke bawah.
+6. CSV Blueprint_Grid berisi ID tile untuk setiap sel. Koordinat X dari kiri ke kanan, Y dari atas ke bawah.
+7. Letakkan Tilemap pada posisi (0,0,0). Dengan PPU=32, area mencakup 20 × 15 Unity units.
+
+CATATAN PENTING
+- Blueprint adalah layout dasar untuk memulai, bukan ukuran final seluruh kota.
+- Untuk membuat sungai tampak alami, gunakan tile tepi air 11–14 pada sisi daratan dan tile air 09–10 pada bagian tengah.
+- File blueprint berisi nomor ID tile yang harus ditempel ke sel grid yang sesuai.
