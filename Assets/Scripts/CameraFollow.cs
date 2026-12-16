@@ -1,14 +1,15 @@
+
 using UnityEngine;
 
 [RequireComponent(typeof(Camera))]
 public class CameraFollow : MonoBehaviour
 {
+    [Header("Target Player")]
     [SerializeField] private Transform target;
     [SerializeField] private float smoothTime = 0.15f;
 
-    [Header("Batas Map (unit Unity)")]
-    [SerializeField] private Vector2 mapMin = new Vector2(0f, 0f);
-    [SerializeField] private Vector2 mapMax = new Vector2(48f, 32f);
+    [Header("Batas Seluruh Map")]
+    [SerializeField] private BoxCollider2D mapBoundary;
 
     [Header("Anti Getar")]
     [SerializeField] private bool snapToPixelGrid = true;
@@ -17,20 +18,24 @@ public class CameraFollow : MonoBehaviour
     private Camera cam;
     private Vector3 smoothPosition;
     private Vector3 velocity;
-    private bool initialized;
 
     private void Awake()
     {
         cam = GetComponent<Camera>();
+
+        // Posisi awal kamera.
+        transform.position = new Vector3(0f, 0f, -10f);
+
         smoothPosition = transform.position;
     }
 
     private void LateUpdate()
     {
-        // Cari Player otomatis kalau Target masih kosong
+        // Mencari Player secara otomatis.
         if (target == null)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
+
             if (player != null)
             {
                 target = player.transform;
@@ -41,39 +46,67 @@ public class CameraFollow : MonoBehaviour
             }
         }
 
-        Vector3 desired = new Vector3(target.position.x, target.position.y, transform.position.z);
-        desired = ClampToMap(desired);
+        // Posisi kamera mengikuti Player.
+        Vector3 desired = new Vector3(
+            target.position.x,
+            target.position.y,
+            -10f
+        );
 
-        // Frame pertama: langsung loncat ke posisi Player
-        if (!initialized)
-        {
-            smoothPosition = desired;
-            initialized = true;
-        }
+        // Batasi hanya berdasarkan batas luar map.
+        desired = ClampToMapBoundary(desired);
 
-        smoothPosition = Vector3.SmoothDamp(smoothPosition, desired, ref velocity, smoothTime);
+        // Gerakan kamera halus.
+        smoothPosition = Vector3.SmoothDamp(
+            smoothPosition,
+            desired,
+            ref velocity,
+            smoothTime
+        );
 
         Vector3 finalPos = smoothPosition;
+
+        // Pixel snapping.
         if (snapToPixelGrid)
         {
             finalPos.x = Mathf.Round(finalPos.x * pixelsPerUnit) / pixelsPerUnit;
             finalPos.y = Mathf.Round(finalPos.y * pixelsPerUnit) / pixelsPerUnit;
         }
+
+        finalPos.z = -10f;
+
         transform.position = finalPos;
     }
 
-    private Vector3 ClampToMap(Vector3 pos)
+    private Vector3 ClampToMapBoundary(Vector3 pos)
     {
-        float halfH = cam.orthographicSize;
-        float halfW = halfH * cam.aspect;
+        // Jika batas map belum dipasang, kamera tetap mengikuti Player.
+        if (mapBoundary == null)
+        {
+            return pos;
+        }
 
-        float minX = mapMin.x + halfW;
-        float maxX = mapMax.x - halfW;
-        float minY = mapMin.y + halfH;
-        float maxY = mapMax.y - halfH;
+        Bounds bounds = mapBoundary.bounds;
 
-        pos.x = (minX > maxX) ? (mapMin.x + mapMax.x) * 0.5f : Mathf.Clamp(pos.x, minX, maxX);
-        pos.y = (minY > maxY) ? (mapMin.y + mapMax.y) * 0.5f : Mathf.Clamp(pos.y, minY, maxY);
+        float halfHeight = cam.orthographicSize;
+        float halfWidth = halfHeight * cam.aspect;
+
+        float minX = bounds.min.x + halfWidth;
+        float maxX = bounds.max.x - halfWidth;
+
+        float minY = bounds.min.y + halfHeight;
+        float maxY = bounds.max.y - halfHeight;
+
+        // Batas kiri dan kanan.
+        pos.x = minX > maxX
+            ? bounds.center.x
+            : Mathf.Clamp(pos.x, minX, maxX);
+
+        // Batas bawah dan atas.
+        pos.y = minY > maxY
+            ? bounds.center.y
+            : Mathf.Clamp(pos.y, minY, maxY);
+
         return pos;
     }
 }

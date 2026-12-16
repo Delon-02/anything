@@ -41,6 +41,15 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: UI
+    uniqueID: 3382874383
+    locked: 0
+  - name: Furniture
+    uniqueID: 2076185381
+    locked: 0
+  - name: Character
+    uniqueID: 2575621875
+    locked: 0
   - name: Ground
     uniqueID: 3626885327
     locked: 0

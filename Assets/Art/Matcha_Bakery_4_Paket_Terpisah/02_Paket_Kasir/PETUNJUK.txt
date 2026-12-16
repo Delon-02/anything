@@ -1,0 +1,2 @@
+PAKET KASIR
+Satu gambar gabungan area meja kasir depan, komputer kasir, papan menu, bel, dan dekorasi meja. Geser sebagai satu bagian di Unity.

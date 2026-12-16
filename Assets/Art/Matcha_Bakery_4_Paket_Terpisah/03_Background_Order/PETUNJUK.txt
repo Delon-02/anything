@@ -1,0 +1,2 @@
+PANEL ORDER
+Panel Order dipisahkan sendiri agar bisa diposisikan di Canvas/UI Unity. Potongan ini masih memuat ikon pesanan seperti pada gambar referensi.

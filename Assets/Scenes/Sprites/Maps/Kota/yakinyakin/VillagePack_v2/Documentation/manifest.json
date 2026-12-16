@@ -1,0 +1,269 @@
+{
+ "source_size": [
+  1672,
+  941
+ ],
+ "assets": [
+  {
+   "name": "Base_RoadsGround",
+   "file": "Ground/Base_RoadsGround.png",
+   "x": 0,
+   "y": 0,
+   "w": 1672,
+   "h": 941,
+   "method": "inpaint"
+  },
+  {
+   "name": "Lamp_01",
+   "file": "Props/Lamp_01.png",
+   "x": 292,
+   "y": 277,
+   "w": 24,
+   "h": 78,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Lamp_02",
+   "file": "Props/Lamp_02.png",
+   "x": 700,
+   "y": 271,
+   "w": 24,
+   "h": 79,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Lamp_03",
+   "file": "Props/Lamp_03.png",
+   "x": 951,
+   "y": 268,
+   "w": 24,
+   "h": 82,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Lamp_04",
+   "file": "Props/Lamp_04.png",
+   "x": 1167,
+   "y": 272,
+   "w": 24,
+   "h": 79,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Lamp_05",
+   "file": "Props/Lamp_05.png",
+   "x": 1378,
+   "y": 278,
+   "w": 24,
+   "h": 76,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Lamp_06",
+   "file": "Props/Lamp_06.png",
+   "x": 748,
+   "y": 361,
+   "w": 24,
+   "h": 81,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Lamp_07",
+   "file": "Props/Lamp_07.png",
+   "x": 905,
+   "y": 361,
+   "w": 24,
+   "h": 81,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Lamp_08",
+   "file": "Props/Lamp_08.png",
+   "x": 1010,
+   "y": 459,
+   "w": 24,
+   "h": 76,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Lamp_09",
+   "file": "Props/Lamp_09.png",
+   "x": 822,
+   "y": 701,
+   "w": 24,
+   "h": 74,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Lamp_10",
+   "file": "Props/Lamp_10.png",
+   "x": 915,
+   "y": 701,
+   "w": 24,
+   "h": 74,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_01",
+   "file": "Buildings/House_01.png",
+   "x": 92,
+   "y": 200,
+   "w": 124,
+   "h": 148,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_02",
+   "file": "Buildings/House_02.png",
+   "x": 136,
+   "y": 395,
+   "w": 105,
+   "h": 148,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_03",
+   "file": "Buildings/House_03.png",
+   "x": 57,
+   "y": 667,
+   "w": 121,
+   "h": 136,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_04",
+   "file": "Buildings/House_04.png",
+   "x": 623,
+   "y": 802,
+   "w": 132,
+   "h": 123,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_05",
+   "file": "Buildings/House_05.png",
+   "x": 1249,
+   "y": 809,
+   "w": 123,
+   "h": 119,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_06",
+   "file": "Buildings/House_06.png",
+   "x": 1514,
+   "y": 225,
+   "w": 136,
+   "h": 143,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_07",
+   "file": "Buildings/House_07.png",
+   "x": 524,
+   "y": 601,
+   "w": 112,
+   "h": 141,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_08",
+   "file": "Buildings/House_08.png",
+   "x": 699,
+   "y": 574,
+   "w": 122,
+   "h": 184,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_09",
+   "file": "Buildings/House_09.png",
+   "x": 947,
+   "y": 606,
+   "w": 112,
+   "h": 157,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_10",
+   "file": "Buildings/House_10.png",
+   "x": 1368,
+   "y": 593,
+   "w": 124,
+   "h": 167,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_11",
+   "file": "Buildings/House_11.png",
+   "x": 1498,
+   "y": 411,
+   "w": 112,
+   "h": 131,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_Timber",
+   "file": "Buildings/House_Timber.png",
+   "x": 1066,
+   "y": 574,
+   "w": 189,
+   "h": 192,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "House_Large",
+   "file": "Buildings/House_Large.png",
+   "x": 310,
+   "y": 133,
+   "w": 168,
+   "h": 206,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Bakery",
+   "file": "Buildings/Bakery.png",
+   "x": 504,
+   "y": 118,
+   "w": 178,
+   "h": 218,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "TownHall",
+   "file": "Buildings/TownHall.png",
+   "x": 730,
+   "y": 8,
+   "w": 218,
+   "h": 299,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Cafe",
+   "file": "Buildings/Cafe.png",
+   "x": 977,
+   "y": 133,
+   "w": 145,
+   "h": 212,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "MaterialShop",
+   "file": "Buildings/MaterialShop.png",
+   "x": 1173,
+   "y": 138,
+   "w": 189,
+   "h": 201,
+   "method": "manual-polygon"
+  },
+  {
+   "name": "Windmill",
+   "file": "Buildings/Windmill.png",
+   "x": 1488,
+   "y": 1,
+   "w": 111,
+   "h": 163,
+   "method": "manual-polygon"
+  }
+ ]
+}
