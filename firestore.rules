@@ -1,0 +1,41 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Player documents are readable only by their owner. All writes go through
+    // authenticated Cloud Functions so clients cannot forge wallet or inventory.
+    match /players/{uid} {
+      allow get: if signedInAs(uid);
+      allow list, create, update, delete: if false;
+
+      match /receipts/{receiptId} {
+        allow get, list: if signedInAs(uid);
+        allow create, update, delete: if false;
+      }
+
+      match /snapshots/{snapshotId} {
+        allow get, list: if signedInAs(uid);
+        allow create, update, delete: if false;
+      }
+
+      match /{nested=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Authenticated clients may read the public catalog for UI display. Only
+    // trusted Admin SDK code can publish or alter server-side prices/rules.
+    match /gameConfig/{configId} {
+      allow get: if request.auth != null && configId == 'theLittleMatchaBakeryV1';
+      allow list, create, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

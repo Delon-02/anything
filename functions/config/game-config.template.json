@@ -1,0 +1,25 @@
+{
+  "ingredients": {
+    "matcha_powder": {
+      "packSize": "REPLACE_WITH_INTEGER",
+      "buyPrice": "REPLACE_WITH_INTEGER"
+    }
+  },
+  "products": {
+    "matcha_latte": {
+      "sellPrice": "REPLACE_WITH_INTEGER",
+      "xpPerUnit": 0,
+      "recipe": {
+        "matcha_powder": 1
+      }
+    }
+  },
+  "dailyReward": "REPLACE_WITH_INTEGER",
+  "shopUpgrades": {
+    "REPLACE_WITH_UPGRADE_ID": {
+      "baseCost": "REPLACE_WITH_INTEGER",
+      "growthRate": 1.5,
+      "maxLevel": 5
+    }
+  }
+}

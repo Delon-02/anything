@@ -8,9 +8,11 @@ using Firebase.Auth;
 
 namespace MatchaBakery.Backend
 {
-    /// Menyalakan Firebase, login anonim, lalu memberi tahu SaveManager & ServerActionService.
+    /// Menyalakan Firebase, login anonim, lalu memberi tahu ServerActionService.
     public class FirebaseBootstrap : MonoBehaviour
     {
+        const string ExplicitSignOutKey = "MatchaBakery.Auth.ExplicitSignOut";
+
         public static FirebaseBootstrap Instance { get; private set; }
         public bool Ready { get; private set; }
         public bool Paused { get; set; }
@@ -18,6 +20,20 @@ namespace MatchaBakery.Backend
 
         float _retryTimer;
         bool _busy;
+
+        public bool HasExplicitSignOut { get { return PlayerPrefs.GetInt(ExplicitSignOutKey, 0) == 1; } }
+
+        public void MarkExplicitSignOut()
+        {
+            PlayerPrefs.SetInt(ExplicitSignOutKey, 1);
+            PlayerPrefs.Save();
+        }
+
+        public void ClearExplicitSignOut()
+        {
+            PlayerPrefs.DeleteKey(ExplicitSignOutKey);
+            PlayerPrefs.Save();
+        }
 
         void Awake()
         {
@@ -55,14 +71,17 @@ namespace MatchaBakery.Backend
                     ServerClock.AttachToFirebase();
                     Ready = true;
                 }
+                AccountService.InitializeAuthStateListener();
                 var auth = FirebaseAuth.DefaultInstance;
                 if (auth.CurrentUser == null)
                 {
+                    if (HasExplicitSignOut) return;
                     if (CloudFunctionsClient.ForceOffline || Application.internetReachability == NetworkReachability.NotReachable) return;
                     await auth.SignInAnonymouslyAsync();
                 }
+                if (auth.CurrentUser == null) return;
                 string uid = auth.CurrentUser.UserId;
-                if (ServerActionService.Instance != null) ServerActionService.Instance.OnUserChanged(uid, true);
+                if (ServerActionService.Instance != null) ServerActionService.Instance.OnUserChanged(uid, false);
                 if (SaveManager.Instance != null && !SaveManager.Instance.CloudChecked)
                     await SaveManager.Instance.SyncWithCloudAsync();
                 LastError = null;

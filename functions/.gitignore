@@ -1,0 +1,7 @@
+node_modules/
+lib/
+.env*
+config/game-config.local.json
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

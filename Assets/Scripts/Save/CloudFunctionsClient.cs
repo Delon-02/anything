@@ -65,7 +65,7 @@ namespace MatchaBakery.Backend
                         { "actionId", a.actionId }, { "type", a.type }, { "payloadJson", a.payloadJson } });
                 var data = new Dictionary<string, object> { { "actions", list } };
 
-                var fn = FirebaseFunctions.GetInstance(FirebaseApp.DefaultInstance, Region).GetHttpsCallable("submitActions");
+                var fn = FirebaseFunctions.GetInstance(FirebaseApp.DefaultInstance, Region).GetHttpsCallable("dbSubmitActions");
                 var call = fn.CallAsync(data);
                 var winner = await Task.WhenAny(call, Task.Delay(timeoutMs));
                 if (winner != call)
