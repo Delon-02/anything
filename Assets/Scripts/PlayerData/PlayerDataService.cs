@@ -151,6 +151,21 @@ namespace MatchaBakery.PlayerData
             return response.Ok ? ParsePlayer(response.Json, false) : response;
         }
 
+        /// Saves only resumable, non-economic scene/position/playtime state using the cloud revision.
+        public static async Task<PlayerDataResult> SaveGameProgressAsync(GameProgress game)
+        {
+            if (string.IsNullOrEmpty(AccountService.CurrentUid)) return Failed(PlayerDataStatus.AuthRequired, "Login diperlukan untuk sinkronisasi progress.");
+            if (game == null) return Failed(PlayerDataStatus.InvalidData, "Game progress tidak tersedia.");
+            var args = new Dictionary<string, object>
+            {
+                { "lastScene", game.lastScene ?? string.Empty },
+                { "position", game.hasPosition ? (object)new Dictionary<string, object> { { "x", game.positionX }, { "y", game.positionY } } : null },
+                { "playTimeSeconds", game.playTimeSeconds }, { "expectedRevision", game.revision }
+            };
+            var response = await CallJsonAsync("dbSavePlayerProgress", args);
+            return response.Ok ? ParsePlayer(response.Json, false) : response;
+        }
+
         static async Task<PlayerDataResult> LoadOrCreateAsync(string functionName, IDictionary<string, object> args)
         {
             var response = await CallJsonAsync(functionName, args);

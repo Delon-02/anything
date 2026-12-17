@@ -85,7 +85,7 @@ namespace MatchaBakery.PlayerData
                 WriteDurably(temp, json);
 
                 // Keep only a previously validated save as the recovery copy.
-                if (File.Exists(primary) && TryRead(primary, activeUid, out _, out _))
+                if (File.Exists(primary) && TryRead(primary, activeUid, out _, out _, out _))
                 {
                     File.Copy(primary, backupTemp, true);
                     Promote(backupTemp, backup);
