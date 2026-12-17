@@ -2,6 +2,7 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+<<<<<<< Updated upstream
     function signedInAs(uid) {
       return request.auth != null && request.auth.uid == uid;
     }
@@ -34,6 +35,42 @@ service cloud.firestore {
       allow list, create, update, delete: if false;
     }
 
+=======
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsPlayer(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Player document IDs are Firebase Authentication UIDs. Clients may read
+    // only their own player document. All writes go through authenticated
+    // callable Cloud Functions using the Admin SDK.
+    match /players/{uid} {
+      allow get: if ownsPlayer(uid);
+      allow list: if false;
+      allow create, update, delete: if false;
+
+      // Covers wallet, ingredients, products, recipes, upgrades, game state,
+      // receipts, and snapshots. The backend remains the only writer and the
+      // owner can read only documents below their own UID.
+      match /{collection}/{document=**} {
+        allow read: if ownsPlayer(uid);
+        allow create, update, delete: if false;
+      }
+    }
+
+    // Economy catalogs and server configuration are accessed by trusted
+    // backend code only. This also prevents clients from reading server-only
+    // pricing/configuration documents unless a separate public catalog is
+    // intentionally introduced later.
+    match /gameConfig/{document=**} {
+      allow read, write: if false;
+    }
+
+    // Default deny for every collection not explicitly declared above.
+>>>>>>> Stashed changes
     match /{document=**} {
       allow read, write: if false;
     }

@@ -3,6 +3,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using MatchaBakery.Backend;
+using PlayerDataModel = global::MatchaBakery.PlayerData.PlayerData;
 using UnityEngine;
 
 namespace MatchaBakery.PlayerData
@@ -13,7 +14,7 @@ namespace MatchaBakery.PlayerData
     {
         public LocalSaveStatus Status;
         public string Message;
-        public PlayerData Data;
+        public PlayerDataModel Data;
         public bool ProgressPendingSync;
         public bool Ok { get { return Status == LocalSaveStatus.Ok || Status == LocalSaveStatus.RecoveredBackup; } }
     }
@@ -41,18 +42,18 @@ namespace MatchaBakery.PlayerData
             public string checksum;
         }
 
-        public static LocalSaveResult Save(PlayerData data)
+        public static LocalSaveResult Save(PlayerDataModel data)
         {
             return SaveInternal(data, true);
         }
 
         /// Stores a server checkpoint without scheduling it for upload again.
-        public static LocalSaveResult SaveCloudCheckpoint(PlayerData data)
+        public static LocalSaveResult SaveCloudCheckpoint(PlayerDataModel data)
         {
             return SaveInternal(data, false);
         }
 
-        static LocalSaveResult SaveInternal(PlayerData data, bool progressPendingSync)
+        static LocalSaveResult SaveInternal(PlayerDataModel data, bool progressPendingSync)
         {
             string activeUid = AccountService.CurrentUid;
             if (string.IsNullOrEmpty(activeUid)) return Result(LocalSaveStatus.AuthRequired, "Login diperlukan untuk menentukan file save pemain.");
@@ -132,13 +133,13 @@ namespace MatchaBakery.PlayerData
         }
 
         /// <summary>Validates a local candidate before the caller may present it for explicit recovery.</summary>
-        public static bool ValidateCandidate(PlayerData data, string expectedUid, out string reason)
+        public static bool ValidateCandidate(PlayerDataModel data, string expectedUid, out string reason)
         {
             reason = ValidateData(data, expectedUid);
             return reason == null;
         }
 
-        public static LocalSaveResult MergeAuthoritativeProgress(PlayerData local, PlayerData cloud)
+        public static LocalSaveResult MergeAuthoritativeProgress(PlayerDataModel local, PlayerDataModel cloud)
         {
             if (local == null || cloud == null || local.profile == null || cloud.profile == null ||
                 local.profile.uid != AccountService.CurrentUid || cloud.profile.uid != AccountService.CurrentUid || cloud.gameProgress == null)
@@ -147,7 +148,7 @@ namespace MatchaBakery.PlayerData
             return SaveInternal(local, false);
         }
 
-        static bool TryRead(string path, string expectedUid, out PlayerData data, out bool progressPendingSync, out string error)
+        static bool TryRead(string path, string expectedUid, out PlayerDataModel data, out bool progressPendingSync, out string error)
         {
             data = null;
             progressPendingSync = false;
@@ -162,7 +163,7 @@ namespace MatchaBakery.PlayerData
                 if (!string.Equals(envelope.uid, expectedUid, StringComparison.Ordinal)) { error = "UID mismatch"; return false; }
                 if (envelope.dataSchemaVersion > CurrentDataSchemaVersion) { error = "newer data schema"; return false; }
                 if (string.IsNullOrEmpty(envelope.payloadJson) || !FixedTimeEquals(envelope.checksum, ComputeChecksum(envelope))) { error = "checksum mismatch"; return false; }
-                data = JsonUtility.FromJson<PlayerData>(envelope.payloadJson);
+                data = JsonUtility.FromJson<PlayerDataModel>(envelope.payloadJson);
                 error = ValidateData(data, expectedUid);
                 if (error != null) { data = null; return false; }
                 progressPendingSync = envelope.progressPendingSync;
@@ -171,7 +172,7 @@ namespace MatchaBakery.PlayerData
             catch (Exception e) { error = e.GetType().Name; data = null; return false; }
         }
 
-        static string ValidateData(PlayerData data, string expectedUid)
+        static string ValidateData(PlayerDataModel data, string expectedUid)
         {
             if (data == null || data.profile == null || data.wallet == null || data.ingredientStorage == null ||
                 data.productStock == null || data.recipeProgress == null || data.shopUpgrades == null || data.gameProgress == null)
@@ -266,7 +267,7 @@ namespace MatchaBakery.PlayerData
         }
 
         static void TryDelete(string path) { try { if (File.Exists(path)) File.Delete(path); } catch { } }
-        static LocalSaveResult Result(LocalSaveStatus status, string message, PlayerData data = null)
+        static LocalSaveResult Result(LocalSaveStatus status, string message, PlayerDataModel data = null)
         {
             return new LocalSaveResult { Status = status, Message = message, Data = data };
         }
